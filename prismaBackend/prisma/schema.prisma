@@ -1,0 +1,32 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js" // para que ejecute prisma generate
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Ave{
+  id            Int       @id @default(autoincrement())
+  especie       String
+  nombre        String
+  fecha_ingreso DateTime  @default(now()) 
+  estado        String
+  revisiones    RevisionVeterinaria[]
+}
+
+model RevisionVeterinaria{
+  id            Int       @id @default(autoincrement())
+  aveId         Int
+  fecha         DateTime  @default(now())
+  peso          Float
+  observaciones String
+  ave           Ave      @relation(fields: [aveId], references: [id])
+}
